@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Небоскрёб переменных — лаб. работа №1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        h1 {
+            color: #1e3c72;
+        }
+        .subtitle {
+            color: #555;
+            border-left: 4px solid #1e3c72;
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+        .actions {
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #1e3c72;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2a4b8a;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #1e3c72;
+        }
+        .info-item .label {
+            font-size: 0.8rem;
+            color: #777;
+            text-transform: uppercase;
+        }
+        .info-item .value {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .floor-list {
+            max-height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px;
+        }
+        .floor {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            margin: 4px 0;
+            border-radius: 6px;
+            background: #f5f5f5;
+        }
+        .floor.even {
+            background: #fff3e0;
+            border-left: 4px solid #f39c12;
+        }
+        .floor.odd {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+        }
+        .floor-number {
+            width: 80px;
+            font-weight: bold;
+        }
+        .floor-icons {
+            margin-left: auto;
+            font-size: 1.4rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #1e3c72;
+            color: white;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .footer {
+            text-align: center;
+            color: #777;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Небоскрёб переменных</h1>
+    <div class="subtitle">Лабораторная работа №1 — переменные, типы данных, взаимодействие</div>
+
+    <div class="actions">
+        <button onclick="startConstruction()">Начать строительство</button>
+        <button onclick="resetBuilding()">Сбросить</button>
+    </div>
+
+    <!-- Здесь появится отчёт и этажи -->
+    <div id="buildingContainer"></div>
+
+    <!-- Блок с примерами преобразований -->
+    <div class="card">
+        <h2>Магические преобразования (5.1–5.2)</h2>
+        <div id="magicResults">
+            <p>Нажмите «Начать строительство» для демонстрации.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Хуббатова Эвилина | Дата: <span id="currentDate"></span></p>
+    </div>
+</div>
+
+<script>
+    // ---- 1. Объявление переменных (Этап 1) ----
+    var buildingName = "Цифровая Башня";
+    let floors = 0;
+
+    // Дополнительные переменные (задание 1.1)
+    let buildingHeight = 0;
+    let wallMaterial = "";
+    let hasParking = false;
+
+    // Переменные для задания 3.2 и стр.5
+    let complexName = "";
+    let apartmentsPerFloor = 0;
+    let completionYear = 0;        // год окончания строительства (вводит пользователь)
+    let hasFitnessCenter = false;
+
+    // ---- 2. Старт строительства (задания 3.1, 3.2 + год окончания) ----
+    function startConstruction() {
+        // Задание 3.1
+        floors = Number(prompt("Сколько этажей будет в вашем небоскрёбе?", "10"));
+        console.log("Вы выбрали " + floors + " этажей!");
+
+        // Задание 3.2 + дополнительные вопросы (стр.5)
+        complexName = prompt("Название жилого комплекса?", "Цифровая Башня");
+        apartmentsPerFloor = Number(prompt("Количество квартир на этаже?", "4"));
+        buildingHeight = Number(prompt("Высота здания (в метрах)?", "50"));
+        wallMaterial = prompt("Материал стен?", "Железобетон");
+        completionYear = Number(prompt("Год окончания строительства?", "2026"));
+        hasParking = prompt("Есть ли подземная парковка? (да/нет)", "да").toLowerCase() === "да";
+        hasFitnessCenter = prompt("Будет ли фитнес-центр? (да/нет)", "да").toLowerCase() === "да";
+
+        buildVisualization();
+        showMagic();
+    }
+
+    // ---- 3. Отрисовка отчёта и этажей (шаблонные строки, задание 4.1 и 6.1) ----
+    function buildVisualization() {
+        const container = document.getElementById('buildingContainer');
+
+        // Отчёт о строительстве (шаблонные строки)
+        let html = `
+            <div class="card">
+                <h2>Отчёт о строительстве</h2>
+                <div class="info-grid">
+                    <div class="info-item"><span class="label">Название</span><div class="value">${complexName || buildingName}</div></div>
+                    <div class="info-item"><span class="label">Этажей</span><div class="value">${floors}</div></div>
+                    <div class="info-item"><span class="label">Высота</span><div class="value">${buildingHeight} м</div></div>
+                    <div class="info-item"><span class="label">Материал стен</span><div class="value">${wallMaterial || "—"}</div></div>
+                    <div class="info-item"><span class="label">Год окончания</span><div class="value">${completionYear}</div></div>
+                    <div class="info-item"><span class="label">Квартир/этаж</span><div class="value">${apartmentsPerFloor}</div></div>
+                    <div class="info-item"><span class="label">Парковка</span><div class="value">${hasParking ? "✅" : "❌"}</div></div>
+                    <div class="info-item"><span class="label">Фитнес</span><div class="value">${hasFitnessCenter ? "✅" : "❌"}</div></div>
+                </div>
+                <h3>Поэтажная планировка</h3>
+                <div class="floor-list" id="floorList"></div>
+            </div>
+        `;
+        container.innerHTML = html;
+
+        // Генерация этажей (чётные = окна, нечётные = двери) - задание 6.1
+        const floorList = document.getElementById('floorList');
+        floorList.innerHTML = '';
+        for (let i = 1; i <= floors; i++) {
+            const even = i % 2 === 0;
+            const div = document.createElement('div');
+            div.className = `floor ${even ? 'even' : 'odd'}`;
+            div.innerHTML = `
+                <span class="floor-number">Этаж ${i}</span>
+                <span>${even ? 'Окна' : 'Двери'}</span>
+                <span class="floor-icons">${even ? '🔲🔲🔲' : '🚪🚪🚪'}</span>
+            `;
+            floorList.appendChild(div);
+        }
+    }
+
+    // ---- 4. Магические преобразования (задания 5.1 и 5.2) ----
+    function showMagic() {
+        const f = floors || 0;
+        const year = "2024";
+        const magicDiv = document.getElementById('magicResults');
+        magicDiv.innerHTML = `
+            <div style="background:#f9f9f9; padding:10px; border-radius:8px;">
+                <h3>5.1 Преобразование типов</h3>
+                <pre>
+// Строка + число:
+"В здании " + ${f} + " этажей" → "В здании ${f} этажей"
+
+// Число → строка:
+String(floors) → "${String(f)}" (${typeof String(f)})
+floors + ""   → "${f + ""}" (${typeof (f + "")})
+floors.toString() → "${f.toString()}" (${typeof f.toString()})
+
+// Строка → число:
+Number(year) → ${Number(year)} (${typeof Number(year)})
++year → ${+year} (${typeof +year})
+parseInt(year) → ${parseInt(year)} (${typeof parseInt(year)})
+                </pre>
+                <h3>5.2 Почему разные результаты?</h3>
+                <table>
+                    <tr><th>Выражение</th><th>Результат</th><th>Объяснение</th></tr>
+                    <tr><td>"5" + 3</td><td>"53"</td><td>+ со строкой → конкатенация</td></tr>
+                    <tr><td>"5" - 3</td><td>2</td><td>- работает с числами, "5" → 5</td></tr>
+                    <tr><td>"5" * "3"</td><td>15</td><td>* преобразует в числа</td></tr>
+                    <tr><td>"пять" * 2</td><td>NaN</td><td>"пять" не число → NaN</td></tr>
+                </table>
+            </div>
+        `;
+    }
+
+    // ---- 5. Сброс ----
+    function resetBuilding() {
+        floors = 0;
+        buildingHeight = 0;
+        wallMaterial = "";
+        hasParking = false;
+        complexName = "";
+        apartmentsPerFloor = 0;
+        completionYear = 0;
+        hasFitnessCenter = false;
+
+        document.getElementById('buildingContainer').innerHTML = '';
+        document.getElementById('magicResults').innerHTML = '<p>Нажмите «Начать строительство» для демонстрации.</p>';
+    }
+
+    // ---- Текущая дата в подвал ----
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+    window.onload = resetBuilding;
+</script>
+</body>
+</html>
